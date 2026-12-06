@@ -1,0 +1,591 @@
+/* ==================================================================
+   Project-Logisia — 样式表
+   只动 CSS，不动你的 HTML 结构；所有选择器都对应你原有的 class：
+     .site-header .logo .main-nav
+     .hero .hero-content .eyebrow h1 .hero-description .primary-button .hero-scroll
+     .section .section-heading .section-description
+     .character-row(.reverse) .image-slot .character-art(.lilith/aurora/lusica-art)
+     .character-info .character-faction h3 h4 blockquote
+     .world-background .world-content .faction-area .faction-grid
+     .image-slot.faction-art(.royal/holy/arcane-art) .faction-info
+     .gameplay-grid .gameplay-card .image-slot.gameplay-art(.search/fight/extract-art)
+     .gameplay-info .step-number .site-footer
+
+   ★ 白带（导航栏与区块之间那条空隙）的根因是偏移被算了两次。
+     本文件只在 html 上写一次 scroll-padding-top；
+     任何 section / 元素都不再写 scroll-margin-top。
+   ================================================================== */
+
+:root {
+    --nav-h: 80px;              /* 导航栏实际高度：全站唯一出处 */
+    --ink-bg: #15171e;
+    --nav-bg: rgba(31, 30, 36, 0.92);
+    --gold: #f5d77a;
+    --gold-dim: #d4af67;
+    --text: #e8e6e1;
+    --text-dim: #a9a7a3;
+    --card: #1b1c24;
+    --serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    --wrap: 1200px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+    scroll-padding-top: var(--nav-h);   /* 唯一一处锚点偏移 */
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--ink-bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, blockquote, figure { margin: 0; }
+
+/* ==================================================================
+   导航栏
+   ================================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-h);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 0 clamp(20px, 4.4vw, 74px);
+
+    background: var(--nav-bg);
+    border-bottom: 1px solid rgba(245, 215, 122, 0.10);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.site-header .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.4vw, 40px);
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    position: relative;
+    padding: 6px 1px 8px;
+    font-size: 15.5px;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.22s ease;
+}
+
+.main-nav a:hover { color: var(--gold); }
+.main-nav a:hover::after,
+.main-nav a.is-active::after { transform: scaleX(1); }
+.main-nav a.is-active { color: var(--gold); }
+
+/* ==================================================================
+   01 首页：插画 + 文案
+   ================================================================== */
+.hero {
+    position: relative;
+    min-height: calc(100vh - var(--nav-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px clamp(24px, 6vw, 120px) 120px;
+    background: url("images/background-tmp.jpg") center 30% / cover no-repeat #f7f4ef;
+    overflow: hidden;
+}
+
+/* 左侧柔白渐变，保证白色插画上的文字可读，不遮挡右侧插画 */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg,
+        rgba(247, 244, 239, 0.96) 0%,
+        rgba(247, 244, 239, 0.88) 30%,
+        rgba(247, 244, 239, 0.35) 58%,
+        rgba(247, 244, 239, 0) 76%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: #1b1c22;
+}
+
+.hero-content .eyebrow { color: #8a6a2a; }
+
+.hero h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(44px, 6vw, 78px);
+    line-height: 1.02;
+    letter-spacing: 0.02em;
+    color: #17181d;
+}
+
+.hero-description {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #3a3b42;
+    max-width: 44ch;
+}
+
+.primary-button {
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 13px 34px;
+    font-size: 14.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #201a0c;
+    background: var(--gold);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.primary-button:hover {
+    background: transparent;
+    color: #6b4f13;
+    transform: translateY(-2px);
+}
+
+.hero-scroll {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 44px;
+    z-index: 2;
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.36em;
+    color: #6f707a;
+}
+
+/* ==================================================================
+   区块通用
+   ================================================================== */
+.section {
+    position: relative;
+    padding: 120px 0 140px;
+    background: var(--ink-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* 统一内容宽度，不用改 HTML 加容器 */
+.section > * {
+    width: min(var(--wrap), calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.eyebrow {
+    font-size: 11.5px;
+    letter-spacing: 0.34em;
+    color: var(--gold-dim);
+}
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(44px, 5vw, 72px);
+    line-height: 1.05;
+    color: var(--gold);
+}
+
+.section-heading > p:not(.eyebrow) {
+    font-size: 15px;
+    color: #cfcdc8;
+}
+
+.section-description {
+    max-width: 64ch;
+    line-height: 1.9;
+}
+
+/* ==================================================================
+   02 角色：双列，一正一反
+   ================================================================== */
+.character-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+    margin-top: 96px;
+}
+
+.character-row:first-of-type { margin-top: 88px; }
+
+.character-row.reverse .image-slot { order: 2; }
+
+/* ---------- 占位框：这是你之前看到的那几个灰紫色空框 ---------- */
+.image-slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(180, 168, 132, 0.14);
+    background: linear-gradient(160deg, #262733 0%, #1d1e27 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* 内圈虚线，明确“这是待替换的图位” */
+.image-slot::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px dashed rgba(245, 215, 122, 0.20);
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+.image-slot > span {
+    position: relative;
+    z-index: 1;
+    padding: 0 18px;
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 0.36em;
+    color: rgba(232, 230, 225, 0.38);
+}
+
+.character-art {
+    aspect-ratio: 4 / 5;
+    min-height: 420px;
+}
+
+/* 三个角色各自的气氛色，替换真图后可删掉这三条 */
+.lilith-art {
+    background:
+        radial-gradient(120% 90% at 26% 0%, rgba(146, 42, 74, 0.30), rgba(27, 23, 32, 0) 66%),
+        linear-gradient(160deg, #2a2130 0%, #1b1720 100%);
+}
+
+.aurora-art {
+    background:
+        radial-gradient(120% 90% at 74% 0%, rgba(214, 186, 118, 0.26), rgba(25, 24, 18, 0) 66%),
+        linear-gradient(160deg, #2a2820 0%, #191812 100%);
+}
+
+.lusica-art {
+    background:
+        radial-gradient(120% 90% at 30% 0%, rgba(176, 74, 44, 0.28), rgba(27, 20, 20, 0) 66%),
+        linear-gradient(160deg, #2c2020 0%, #1b1414 100%);
+}
+
+/* ---------- 角色文字 ---------- */
+.character-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.character-faction {
+    font-size: 11.5px;
+    letter-spacing: 0.34em;
+    color: var(--gold-dim);
+}
+
+.character-info h3 {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(38px, 3.6vw, 54px);
+    line-height: 1.1;
+    color: var(--gold);
+}
+
+.character-info h4 {
+    margin-top: 8px;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.character-info blockquote {
+    margin: 34px 0 30px;
+    padding-left: 20px;
+    border-left: 2px solid var(--gold-dim);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.7;
+    color: #dedbd5;
+    max-width: 46ch;
+}
+
+.character-info > p:not(.character-faction) {
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--text-dim);
+    max-width: 62ch;
+    margin-top: 0;
+}
+
+/* ==================================================================
+   03 世界观
+   ================================================================== */
+.world-section > .world-background {
+    width: 100%;
+    margin-inline: 0;
+    padding: 110px 0 116px;
+    background:
+        radial-gradient(90% 120% at 50% 0%, rgba(60, 52, 92, 0.35), rgba(18, 19, 26, 0) 70%),
+        #12131a;
+    border-block: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.world-content {
+    width: min(900px, calc(100% - 48px));
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.world-content h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(38px, 4.4vw, 60px);
+    line-height: 1.1;
+    color: var(--gold);
+}
+
+.world-content > p:not(.eyebrow) {
+    max-width: 80ch;
+    font-size: 16px;
+    line-height: 2;
+    color: var(--text-dim);
+}
+
+.faction-area { margin-top: 0; }
+
+.faction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 64px;
+}
+
+.faction-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.faction-art {
+    aspect-ratio: 16 / 10;
+    border: 0;
+    border-radius: 0;
+}
+
+.faction-art::after { display: none; }
+
+.royal-art {
+    background: linear-gradient(150deg, #2b2436 0%, #1a1722 100%);
+}
+
+.holy-art {
+    background: linear-gradient(150deg, #2b2a22 0%, #191811 100%);
+}
+
+.arcane-art {
+    background: linear-gradient(150deg, #1e2836 0%, #151a22 100%);
+}
+
+.faction-info { padding: 22px 24px 26px; }
+
+.faction-info h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 21px;
+    color: #f0eee9;
+}
+
+.faction-info p {
+    margin-top: 10px;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--text-dim);
+}
+
+/* ==================================================================
+   04 玩法
+   ================================================================== */
+.gameplay-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 64px;
+}
+
+.gameplay-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.gameplay-art {
+    aspect-ratio: 16 / 10;
+    border: 0;
+    border-radius: 0;
+}
+
+.gameplay-art::after { display: none; }
+
+.search-art { background: linear-gradient(150deg, #232a33 0%, #171b21 100%); }
+.fight-art  { background: linear-gradient(150deg, #33232a 0%, #21171b 100%); }
+.extract-art{ background: linear-gradient(150deg, #2e2a1e 0%, #1e1b13 100%); }
+
+.gameplay-info { padding: 22px 24px 26px; }
+
+.step-number {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+}
+
+.gameplay-info h3 {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 21px;
+    color: #f0eee9;
+}
+
+.gameplay-info > p:not(.step-number) {
+    margin-top: 10px;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--text-dim);
+}
+
+/* ==================================================================
+   05 社区：留足高度，导航才滚得上去
+   ================================================================== */
+.community-section {
+    min-height: calc(100vh - var(--nav-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.community-section > .section-heading { align-self: center; }
+
+/* ==================================================================
+   页脚
+   ================================================================== */
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 56px 24px;
+    background: #101116;
+    border-top: 1px solid rgba(245, 215, 122, 0.12);
+    text-align: center;
+}
+
+.site-footer p:first-child {
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+}
+
+.site-footer p:last-child {
+    font-size: 12.5px;
+    color: rgba(232, 230, 225, 0.45);
+}
+
+/* ==================================================================
+   小屏
+   ================================================================== */
+@media (max-width: 1000px) {
+    .character-row {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-top: 72px;
+    }
+
+    .character-row.reverse .image-slot { order: 0; }
+
+    .character-art {
+        aspect-ratio: 4 / 3;
+        min-height: 320px;
+    }
+
+    .faction-grid,
+    .gameplay-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section { padding: 88px 0 100px; }
+
+    .hero { padding: 64px 24px 96px; }
+
+    .hero::before {
+        background: linear-gradient(to bottom,
+            rgba(247, 244, 239, 0.97) 0%,
+            rgba(247, 244, 239, 0.92) 62%,
+            rgba(247, 244, 239, 0.72) 100%);
+    }
+
+    .main-nav { gap: 14px; }
+    .main-nav a { font-size: 14px; }
+}
